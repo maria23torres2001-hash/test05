@@ -1,0 +1,11 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_container
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${mysql_port}:3306" 
+volumes:
+  db_data:
